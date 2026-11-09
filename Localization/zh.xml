@@ -169,6 +169,9 @@
   <Text key="stats.hydration">水分</Text>
   <Text key="equipment.grenades">手雷</Text>
   <Text key="equipment.unarmed">空手</Text>
+  <Text key="equipment.medical">医疗</Text>
+  <Text key="equipment.foodDrink">饮食</Text>
+  <Text key="equipment.magazine">弹匣</Text>
 
   <Text key="body.head">头部</Text>
   <Text key="body.chest">胸部</Text>

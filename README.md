@@ -72,7 +72,7 @@ All icons are transparent PNGs sitting in `Themes/Minimal/Icons/`. If your custo
 | UI Panel      | XML Attributes & Default Files                                                                                                                                                                     |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Effects**   | Each effect accepts an optional `*Icon` attribute (for example `lightBleedIcon`, `freshWoundIcon`, `painIcon`, `buffIcon`). Missing files fall back to Minimal's matching PNG, then `default.png`. |
-| **Equipment** | `weaponIcon` (weapon.png), `ammoIcon` (ammo.png), `grenadeIcon` (grenade.png). Defaults automatically scale ammo size and weapon type based on what you have equipped.                             |
+| **Equipment** | `weaponIcon` (weapon.png), `ammoIcon` (ammo.png), `grenadeIcon` (grenade.png), `medicalIcon`, `foodDrinkIcon`, `handIcon`, `magazineIcon` (item_*.png). Defaults automatically scale ammo size and weapon type based on what you have equipped.                             |
 | **Movement**  | `stanceIcon` (stance_stand.png), `sprintIcon` (stance_sprint.png), `speedIcon0`-`5` (six volume-level PNGs for speed tiers), `staminaIcon` / `handsStaminaIcon` (stamina.png)                      |
 | **Combat**    | `HitMarker`: `image` (hit_marker_x.png), `crossImage` (hit_marker_cross.png). `DamageDirection`: `image` (damage_direction.png)                                                                    |
 

@@ -169,6 +169,9 @@
   <Text key="stats.hydration">IDRATAZIONE</Text>
   <Text key="equipment.grenades">GRANATE</Text>
   <Text key="equipment.unarmed">DISARMATO</Text>
+  <Text key="equipment.medical">MEDICO</Text>
+  <Text key="equipment.foodDrink">CIBO/BEVANDE</Text>
+  <Text key="equipment.magazine">CARICATORE</Text>
 
   <Text key="body.head">TESTA</Text>
   <Text key="body.chest">TORACE</Text>

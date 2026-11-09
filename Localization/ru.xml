@@ -169,6 +169,9 @@
   <Text key="stats.hydration">ГИДРАТАЦИЯ</Text>
   <Text key="equipment.grenades">ГРАНАТЫ</Text>
   <Text key="equipment.unarmed">БЕЗ ОРУЖИЯ</Text>
+  <Text key="equipment.medical">МЕДИЦИНА</Text>
+  <Text key="equipment.foodDrink">ЕДА/ВОДА</Text>
+  <Text key="equipment.magazine">МАГАЗИН</Text>
 
   <Text key="body.head">ГОЛОВА</Text>
   <Text key="body.chest">ГРУДЬ</Text>

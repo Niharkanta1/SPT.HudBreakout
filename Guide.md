@@ -81,7 +81,7 @@
   | `highlight` | Highlight and headshot accent |
   | `lost` | Lost/empty health regions |
 
-  `<IconColors>` optionally overrides tint for named icons. Attribute names include `weapon`, `assaultRifle`, `assaultCarbine`, `sniper`, `smg`, `lmg`, `pistol`, `shotgun`, `knife`, `ammo`, `smallAmmo`, `mediumAmmo`, `largeAmmo`, `grenade`, `stance`, `movement`, `movementRun`, `stamina`, `handsStamina`, `lightBleed`, `heavyBleed`, `fracture`, and `pain`. Values are hex colors. An omitted tint uses the related theme color or white, as appropriate.
+  `<IconColors>` optionally overrides tint for named icons. Attribute names include `weapon`, `assaultRifle`, `assaultCarbine`, `sniper`, `smg`, `lmg`, `pistol`, `shotgun`, `knife`, `ammo`, `smallAmmo`, `mediumAmmo`, `largeAmmo`, `grenade`, `medical`, `foodDrink`, `hand`, `magazine`, `stance`, `movement`, `movementRun`, `stamina`, `handsStamina`, `lightBleed`, `heavyBleed`, `fracture`, and `pain`. Values are hex colors. An omitted tint uses the related theme color or white, as appropriate.
 
   `<Icons enabled="true"/>` enables panel icons. With icons disabled, icon art (including damage-direction indicators) is hidden; text-only rows remain available.
 
@@ -152,6 +152,9 @@
   | `grenadeLabel` | Grenade label, which may use an `@localization.key` |
   | `assaultRifleIcon`, `assaultCarbineIcon`, `sniperIcon`, `shotgunIcon`, `smgIcon`, `lmgIcon`, `pistolIcon`, `knifeIcon` | Weapon-class icon filenames |
   | `smallAmmoIcon`, `mediumAmmoIcon`, `largeAmmoIcon` | Ammo-class icon filenames |
+  | `medicalIcon`, `foodDrinkIcon`, `handIcon`, `magazineIcon` | Icon filenames for held non-weapons: meds, food and drink, empty hands or other held items, and magazine loading with LoadAmmoAnim |
+  | `medicalLabel`, `foodDrinkLabel` | Group text shown before the item name when the theme has icons disabled; may use an `@localization.key` |
+  | `handLabel`, `magazineLabel` | Text shown instead of an item name for empty hands and magazine loading; may use an `@localization.key` |
 
   Equipment PNGs belong in the theme's `Icons` subfolder. Each class uses the matching class-specific icon when provided; otherwise the base icon or fallback icon is used. The F12 **Show Weapon Name**, **Show Ammo**, and **Show Grenades** switches control those items.
 

@@ -13,7 +13,9 @@
   </Vitals>
   <Icons enabled="false" />
   <Effects show="true" anchor="TopLeft" x="20" y="-190" rowHeight="20" fontSize="12" />
-  <Equipment show="true" anchor="BottomRight" x="-20" y="128" rowHeight="30" fontSize="14" ammoSize="18" grenadeLabel="@equipment.grenades" />
+  <Equipment show="true" anchor="BottomRight" x="-20" y="128" rowHeight="30" fontSize="14" ammoSize="18" grenadeLabel="@equipment.grenades"
+             medicalLabel="@equipment.medical" foodDrinkLabel="@equipment.foodDrink"
+             handLabel="@equipment.unarmed" magazineLabel="@equipment.magazine" />
   <Movement show="true" anchor="BottomLeft" x="20" y="20" 
             weaponTextAlign="Right" ammoTextAlign="Right" grenadeTextAlign="Right" 
             fontSize="12" showStanceText="true" showSpeedText="true"

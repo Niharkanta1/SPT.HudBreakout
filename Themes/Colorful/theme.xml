@@ -59,6 +59,10 @@
       mediumAmmo="#FFFFFF"
       largeAmmo="#FFFFFF"
       grenade="#FFFFFF"
+      medical="#FFFFFF"
+      foodDrink="#FFFFFF"
+      hand="#FFFFFF"
+      magazine="#FFFFFF"
       stance="#FFFFFF"
       movement="#FFFFFF"
       movementRun="#FFFFFF"
@@ -117,7 +121,11 @@
              knifeIcon="weapon_knife.png"
              smallAmmoIcon="ammo_small.png"
              mediumAmmoIcon="ammo_medium.png"
-             largeAmmoIcon="ammo_large.png" />
+             largeAmmoIcon="ammo_large.png"
+             medicalIcon="item_medical.png"
+             foodDrinkIcon="item_food_drink.png"
+             handIcon="item_hand.png"
+             magazineIcon="item_magazine.png" />
 
   <Movement show="true" anchor="BottomLeft"
             x="20" y="40" iconSize="18"

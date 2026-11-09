@@ -18,10 +18,18 @@ namespace HudBreakout
         private const int RigSlot = 6;
         private const int PocketsSlot = 10;
 
+        // the fake item the LoadAmmoAnim mod puts in the hands while loading a magazine
+        private const string LoadAmmoAnimTemplateId = "69d69c70ed183ba9c882f7f7";
+
         private enum WeaponKind
         {
             Knife,
             Unarmed,
+            Medical,
+            FoodDrink,
+            Grenade,
+            Magazine,
+            OtherItem, // held, but nothing we have a group for (rangefinder, radio, ...)
             Shotgun,
             AssaultCarbine,
             Sniper,
@@ -55,7 +63,7 @@ namespace HudBreakout
         private readonly Vector2 _position;
         private readonly bool _useCards;
         private readonly bool _rightAligned;
-        private readonly string _grenadeLabel;
+        private readonly string _grenadeLabel, _medicalLabel, _foodDrinkLabel, _handLabel, _magazineLabel;
 
         private TMP_Text _weaponName, _ammo, _grenades;
         private Image _weaponIcon, _ammoIcon, _grenadeIcon;
@@ -80,6 +88,14 @@ namespace HudBreakout
             ThemeScale = _settings.GetFloat("scale", 1f);
             _grenadeLabel = TextLocalization.ResolveThemeText(
                 _settings.GetString("grenadeLabel", "@equipment.grenades"));
+            _medicalLabel = TextLocalization.ResolveThemeText(
+                _settings.GetString("medicalLabel", "@equipment.medical"));
+            _foodDrinkLabel = TextLocalization.ResolveThemeText(
+                _settings.GetString("foodDrinkLabel", "@equipment.foodDrink"));
+            _handLabel = TextLocalization.ResolveThemeText(
+                _settings.GetString("handLabel", "@equipment.unarmed"));
+            _magazineLabel = TextLocalization.ResolveThemeText(
+                _settings.GetString("magazineLabel", "@equipment.magazine"));
 
             var anchor = _settings.GetAnchor("anchor", Vector2.one);
             _rightAligned = anchor.x > 0.75f;
@@ -196,7 +212,7 @@ namespace HudBreakout
             var item = player.HandsController?.Item;
             var weapon = item as Weapon;
 
-            RefreshWeaponName(item);
+            RefreshWeaponName(item, weapon);
             RefreshIcons(item, weapon);
             RefreshAmmo(weapon);
             RefreshGrenades(player);
@@ -235,18 +251,37 @@ namespace HudBreakout
             _lastAmmoMax = int.MinValue;
         }
 
-        private void RefreshWeaponName(Item item)
+        private void RefreshWeaponName(Item item, Weapon weapon)
         {
-            var key = item?.ShortName;
+            // empty hands are a real item, but its template has no name to look up
+            var key = item == null || item is EmptyHands ? null : item.ShortName;
             if (key != _lastWeaponKey || _localizedWeaponName == null)
             {
                 _lastWeaponKey = key;
-                _localizedWeaponName = (key != null
-                    ? HudLocalization.Localized(key)
-                    : TextLocalization.Get("equipment.unarmed")).ToUpperInvariant();
+                _localizedWeaponName = WeaponNameText(ClassifyWeapon(item, weapon), key).ToUpperInvariant();
             }
 
             if (_weaponName.text != _localizedWeaponName) _weaponName.text = _localizedWeaponName;
+        }
+
+        private string WeaponNameText(WeaponKind kind, string key)
+        {
+            switch (kind)
+            {
+                case WeaponKind.Unarmed: return _handLabel;
+                case WeaponKind.Magazine: return _magazineLabel;
+            }
+
+            var name = HudLocalization.Localized(key);
+            if (_theme.IconsEnabled) return name;
+
+            // no icon to show the group, so the label goes in front of the name instead
+            switch (kind)
+            {
+                case WeaponKind.Medical: return _medicalLabel + "  " + name;
+                case WeaponKind.FoodDrink: return _foodDrinkLabel + "  " + name;
+                default: return name;
+            }
         }
 
         // the item only changes when the player swaps weapons, so don't classify it every frame
@@ -258,11 +293,13 @@ namespace HudBreakout
             _hasLastItem = true;
 
             var kind = ClassifyWeapon(item, weapon);
-            var ammoIcon = AmmoIcon(kind);
+            // anything that isn't a gun has no caliber to show, so it gets the generic ammo icon
+            var ammoIcon = weapon != null ? AmmoIcon(kind) : _settings.GetString("ammoIcon", "ammo.png");
+            var ammoColorKey = weapon != null ? AmmoColorKey(ammoIcon) : "ammo";
             SetIcon(_weaponIcon, ref _lastWeaponIcon, WeaponIcon(kind, weapon));
             SetIcon(_ammoIcon, ref _lastAmmoIcon, ammoIcon);
             if (_weaponIcon) _weaponIcon.color = _theme.IconColor(WeaponColorKey(kind), _theme.Text);
-            if (_ammoIcon) _ammoIcon.color = _theme.IconColor(AmmoColorKey(ammoIcon), _theme.Text);
+            if (_ammoIcon) _ammoIcon.color = _theme.IconColor(ammoColorKey, _theme.Text);
         }
 
         private void RefreshAmmo(Weapon weapon)
@@ -362,8 +399,13 @@ namespace HudBreakout
 
         private static WeaponKind ClassifyWeapon(Item item, Weapon weapon)
         {
-            if (item != null && item.GetItemComponent<KnifeComponent>() != null) return WeaponKind.Knife;
-            if (weapon == null) return WeaponKind.Unarmed;
+            if (item == null || item is EmptyHands) return WeaponKind.Unarmed;
+            if (item.StringTemplateId == LoadAmmoAnimTemplateId) return WeaponKind.Magazine;
+            if (item.GetItemComponent<KnifeComponent>() != null) return WeaponKind.Knife;
+            if (item is Meds) return WeaponKind.Medical;
+            if (item is FoodDrink) return WeaponKind.FoodDrink;
+            if (item is ThrowWeap) return WeaponKind.Grenade;
+            if (weapon == null) return WeaponKind.OtherItem;
 
             var weaponClass = weapon.WeapClass ?? "";
             if (IsShotgun(weapon, weaponClass, item.ShortName)) return WeaponKind.Shotgun;
@@ -392,7 +434,12 @@ namespace HudBreakout
             switch (kind)
             {
                 case WeaponKind.Knife: return _settings.GetString("knifeIcon", "weapon_knife.png");
-                case WeaponKind.Unarmed: return _settings.GetString("weaponIcon", "weapon.png");
+                case WeaponKind.Unarmed:
+                case WeaponKind.OtherItem: return _settings.GetString("handIcon", "item_hand.png");
+                case WeaponKind.Medical: return _settings.GetString("medicalIcon", "item_medical.png");
+                case WeaponKind.FoodDrink: return _settings.GetString("foodDrinkIcon", "item_food_drink.png");
+                case WeaponKind.Grenade: return _settings.GetString("grenadeIcon", "grenade.png");
+                case WeaponKind.Magazine: return _settings.GetString("magazineIcon", "item_magazine.png");
                 case WeaponKind.Shotgun: return _settings.GetString("shotgunIcon", "weapon_shotgun.png");
                 case WeaponKind.AssaultCarbine: return _settings.GetString("assaultCarbineIcon", "weapon_assault_carbine.png");
                 case WeaponKind.Sniper: return _settings.GetString("sniperIcon", "weapon_sniper.png");
@@ -412,7 +459,12 @@ namespace HudBreakout
             switch (kind)
             {
                 case WeaponKind.Knife: return "knife";
-                case WeaponKind.Unarmed: return "weapon";
+                case WeaponKind.Unarmed:
+                case WeaponKind.OtherItem: return "hand";
+                case WeaponKind.Medical: return "medical";
+                case WeaponKind.FoodDrink: return "foodDrink";
+                case WeaponKind.Grenade: return "grenade";
+                case WeaponKind.Magazine: return "magazine";
                 case WeaponKind.Shotgun: return "shotgun";
                 case WeaponKind.AssaultCarbine: return "assaultCarbine";
                 case WeaponKind.Sniper: return "sniper";

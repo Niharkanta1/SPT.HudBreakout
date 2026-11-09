@@ -169,6 +169,9 @@
   <Text key="stats.hydration">HYDRATION</Text>
   <Text key="equipment.grenades">GRENADES</Text>
   <Text key="equipment.unarmed">UNARMED</Text>
+  <Text key="equipment.medical">MEDICAL</Text>
+  <Text key="equipment.foodDrink">FOOD/DRINKS</Text>
+  <Text key="equipment.magazine">MAGAZINE</Text>
 
   <Text key="body.head">HEAD</Text>
   <Text key="body.chest">THORAX</Text>

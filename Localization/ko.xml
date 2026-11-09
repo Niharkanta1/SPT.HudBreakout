@@ -169,6 +169,9 @@
   <Text key="stats.hydration">수분</Text>
   <Text key="equipment.grenades">수류탄</Text>
   <Text key="equipment.unarmed">비무장</Text>
+  <Text key="equipment.medical">의료</Text>
+  <Text key="equipment.foodDrink">음식</Text>
+  <Text key="equipment.magazine">탄창</Text>
 
   <Text key="body.head">머리</Text>
   <Text key="body.chest">가슴</Text>
