@@ -44,21 +44,30 @@ namespace HudBreakout
                         SourceDirection = fromOther ? attacker.Position - player.Position : -damageInfo.Direction
                     });
                 }
-                else if (attacker != null && attacker.ProfileId == player.ProfileId)
-                {
-                    HudEvents.Raise(new HitEvent
-                    {
-                        Damage = damageInfo.Damage,
-                        Part = bodyPartType,
-                        Point = damageInfo.HitPoint,
-                        Killed = !__instance.HealthController.IsAlive
-                    });
-                }
+                else RaiseHit(__instance, damageInfo, bodyPartType, __state);
             }
             catch (Exception ex)
             {
                 HudBreakoutPlugin.Log.LogError("ApplyDamageInfo: " + ex);
             }
+        }
+
+        internal static void RaiseHit(Player victim, DamageInfo damageInfo, EBodyPart bodyPartType, bool wasAlive)
+        {
+            if (!wasAlive) return;
+
+            var player = HudRoot.MainPlayer;
+            var attacker = damageInfo.Player?.iPlayer;
+            if (player == null || victim == player || attacker == null || attacker.ProfileId != player.ProfileId)
+                return;
+
+            HudEvents.Raise(new HitEvent
+            {
+                Damage = damageInfo.Damage,
+                Part = bodyPartType,
+                Point = damageInfo.HitPoint,
+                Killed = !victim.HealthController.IsAlive
+            });
         }
     }
 

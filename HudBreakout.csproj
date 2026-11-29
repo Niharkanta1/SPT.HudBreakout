@@ -16,6 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="FikaPatch.cs" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
@@ -38,9 +39,15 @@
     <Reference Include="0Harmony"><HintPath>$(SptPath)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <Target Name="DeployToSpt" AfterTargets="Build" Condition="Exists('$(SptPath)\BepInEx\plugins')">
+  <Target Name="BuildFikaPatch" AfterTargets="Build" Condition="'$(BuildFikaPatch)' != 'false'">
+    <MSBuild Projects="$(MSBuildProjectDirectory)\HudBreakout-FikaPatch.csproj"
+             Targets="Restore;Build"
+             Properties="Configuration=$(Configuration);SptPath=$(SptPath);HudBreakoutAssembly=$(TargetPath);OutputPath=$(OutputPath);Version=$(Version)" />
+  </Target>
+
+  <Target Name="DeployToSpt" AfterTargets="Build" DependsOnTargets="BuildFikaPatch" Condition="Exists('$(SptPath)\BepInEx\plugins')">
     <MakeDir Directories="$(SptPath)\BepInEx\plugins\HudBreakout" />
-    <Copy SourceFiles="$(OutputPath)HudBreakout.dll" DestinationFolder="$(SptPath)\BepInEx\plugins\HudBreakout" />
+    <Copy SourceFiles="$(OutputPath)HudBreakout.dll;$(OutputPath)HudBreakout-FikaPatch.dll" DestinationFolder="$(SptPath)\BepInEx\plugins\HudBreakout" />
     <ItemGroup>
       <ThemeFiles Include="Themes\**\*" />
     </ItemGroup>
@@ -67,7 +74,7 @@
     </ItemGroup>
   </Target>
 
-  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+  <Target Name="PackageMod" AfterTargets="Build" DependsOnTargets="BuildFikaPatch" Condition="'$(Configuration)' == 'Release'">
     <PropertyGroup>
       <PackageDirectory>$(MSBuildProjectDirectory)\dist\HudBreakout</PackageDirectory>
       <PluginPackageDirectory>$(PackageDirectory)\BepInEx\plugins\HudBreakout</PluginPackageDirectory>
@@ -76,7 +83,7 @@
 
     <RemoveDir Directories="$(PackageDirectory)" />
     <MakeDir Directories="$(PluginPackageDirectory)\Themes;$(PluginPackageDirectory)\Localization;$(PluginPackageDirectory)\Audio" />
-    <Copy SourceFiles="$(OutputPath)HudBreakout.dll" DestinationFolder="$(PluginPackageDirectory)" />
+    <Copy SourceFiles="$(OutputPath)HudBreakout.dll;$(OutputPath)HudBreakout-FikaPatch.dll" DestinationFolder="$(PluginPackageDirectory)" />
 
     <ItemGroup>
       <PackageThemeFiles Include="Themes\**\*" />
