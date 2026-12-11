@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using BepInEx.Bootstrap;
+using BepInEx.Unity.IL2CPP;
 using EFT;
 using EFT.Ballistics;
 using EFT.UI;
@@ -48,7 +48,7 @@ namespace HudBreakout
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("ApplyDamageInfo: " + ex);
+                HudBreakoutPlugin.LogSource.LogError("ApplyDamageInfo: " + ex);
             }
         }
 
@@ -97,7 +97,7 @@ namespace HudBreakout
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("Kill: " + ex);
+                HudBreakoutPlugin.LogSource.LogError("Kill: " + ex);
             }
         }
 
@@ -136,7 +136,7 @@ namespace HudBreakout
         private static bool Prepare()
         {
             // TypeByName logs a warning when the type is missing, so only look it up with Fika loaded
-            if (_target == null && Chainloader.PluginInfos.ContainsKey(FikaGuid))
+            if (_target == null && IL2CPPChainloader.Instance.Plugins.Any(plugin => plugin.Key == FikaGuid))
                 _target = AccessTools.Method(AccessTools.TypeByName("Fika.Core.Main.GameMode.CoopGame"), "Extract");
             return _target != null;
         }

@@ -1,4 +1,6 @@
 using TMPro;
+using Il2CppInterop.Runtime;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -44,7 +46,9 @@ namespace HudBreakout
             Vector2 anchoredPosition,
             Vector2 sizeDelta)
         {
-            var go = new GameObject(objectName, typeof(RectTransform));
+            var rectTransformType = new Il2CppReferenceArray<Il2CppSystem.Type>(
+                new[] { Il2CppType.Of<RectTransform>() });
+            var go = new GameObject(objectName, rectTransformType);
             go.layer = parent.gameObject.layer;
 
             var rect = (RectTransform)go.transform;

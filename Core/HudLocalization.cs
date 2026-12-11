@@ -20,7 +20,7 @@ namespace HudBreakout
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogWarning("localize failed for '" + key + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogWarning("localize failed for '" + key + "': " + ex.Message);
                 return key;
             }
         }
@@ -46,7 +46,7 @@ namespace HudBreakout
                 if (found != null) return found;
             }
 
-            HudBreakoutPlugin.Log.LogWarning("localization method not found, HUD will show raw keys");
+            HudBreakoutPlugin.LogSource.LogWarning("localization method not found, HUD will show raw keys");
             return null;
         }
     }

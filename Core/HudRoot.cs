@@ -8,6 +8,8 @@ namespace HudBreakout
 {
     internal class HudRoot : MonoBehaviour
     {
+        public HudRoot(IntPtr ptr) : base(ptr) { }
+
         public static Player MainPlayer { get; private set; }
         public static RectTransform Canvas { get; private set; }
         public static bool IsInventoryOpen { get; private set; }
@@ -61,11 +63,11 @@ namespace HudBreakout
 
                 _grid = new GridView(transform);
                 Rebuild();
-                HudBreakoutPlugin.Log.LogInfo("HUD ready");
+                HudBreakoutPlugin.LogSource.LogInfo("HUD ready");
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("HUD build failed: " + ex);
+                HudBreakoutPlugin.LogSource.LogError("HUD build failed: " + ex);
                 enabled = false;
             }
         }
@@ -114,7 +116,7 @@ namespace HudBreakout
             HudEvents.Kill += _killFeed.OnKill;
 
             _profileId = null;
-            HudBreakoutPlugin.Log.LogInfo("theme: " + _builtTheme);
+            HudBreakoutPlugin.LogSource.LogInfo("theme: " + _builtTheme);
         }
 
         private void Unsubscribe()

@@ -40,12 +40,12 @@ namespace HudBreakout
                 }
                 else
                 {
-                    HudBreakoutPlugin.Log.LogWarning("no theme file, using defaults: " + file);
+                    HudBreakoutPlugin.LogSource.LogWarning("no theme file, using defaults: " + file);
                 }
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("bad theme xml " + file + ": " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("bad theme xml " + file + ": " + ex.Message);
             }
 
             var colors = theme.Root.GetChild("Colors");
@@ -199,11 +199,11 @@ namespace HudBreakout
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("couldn't read image " + path + ": " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("couldn't read image " + path + ": " + ex.Message);
             }
 
             UnityEngine.Object.Destroy(tex);
-            HudBreakoutPlugin.Log.LogWarning("bad image: " + path);
+            HudBreakoutPlugin.LogSource.LogWarning("bad image: " + path);
             return null;
         }
 

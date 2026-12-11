@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using BepInEx;
-using BepInEx.Bootstrap;
+using BepInEx.Unity.IL2CPP;
 using EFT;
 using EFT.Ballistics;
 using HarmonyLib;
@@ -14,19 +14,12 @@ namespace HudBreakout.FikaPatch
     [BepInPlugin("com.deadwolf.hudbreakout.fikapatch", "HudBreakout Fika Patch", PluginInfo.Version)]
     [BepInDependency("com.deadwolf.hudbreakout")]
     [BepInDependency("com.fika.core")]
-    public sealed class FikaPatchPlugin : BaseUnityPlugin
+    public sealed class FikaPatchPlugin : BasePlugin
     {
-        private Harmony _harmony;
-
-        private void Awake()
+        public override void Load()
         {
-            _harmony = new Harmony("com.deadwolf.hudbreakout.fikapatch");
-            _harmony.PatchAll(typeof(FikaPatchPlugin).Assembly);
-        }
-
-        private void OnDestroy()
-        {
-            if (_harmony != null) _harmony.UnpatchSelf();
+            var harmony = new Harmony("com.deadwolf.hudbreakout.fikapatch");
+            harmony.PatchAll(typeof(FikaPatchPlugin).Assembly);
         }
     }
 
@@ -38,12 +31,12 @@ namespace HudBreakout.FikaPatch
 
         private static bool Prepare()
         {
-            if (!Chainloader.PluginInfos.ContainsKey("com.fika.core")) return false;
+            if (!IL2CPPChainloader.Instance.Plugins.Any(plugin => plugin.Key == "com.fika.core")) return false;
 
             var observedPlayer = AccessTools.TypeByName(ObservedPlayerType);
             if (observedPlayer == null)
             {
-                HudBreakoutPlugin.Log.LogError("Fika patch could not find " + ObservedPlayerType + ".");
+                HudBreakoutPlugin.LogSource.LogError("Fika patch could not find " + ObservedPlayerType + ".");
                 return false;
             }
 
@@ -54,7 +47,7 @@ namespace HudBreakout.FikaPatch
             if (!_targets.Any(method => method.Name == "ApplyShot") ||
                 !_targets.Any(method => method.Name == "ApplyClientShot"))
             {
-                HudBreakoutPlugin.Log.LogError("Fika observed-player hit methods were not found.");
+                HudBreakoutPlugin.LogSource.LogError("Fika observed-player hit methods were not found.");
                 return false;
             }
 
@@ -78,7 +71,7 @@ namespace HudBreakout.FikaPatch
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("Fika observed-player hit: " + ex);
+                HudBreakoutPlugin.LogSource.LogError("Fika observed-player hit: " + ex);
             }
         }
     }

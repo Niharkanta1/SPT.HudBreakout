@@ -8,6 +8,8 @@ namespace HudBreakout
 {
     internal sealed class HitAudioPlayer : MonoBehaviour
     {
+        public HitAudioPlayer(IntPtr ptr) : base(ptr) { }
+
         private AudioSource _source;
         private Transform _sourceListener;
         private AudioClip _hitClip;
@@ -77,7 +79,7 @@ namespace HudBreakout
             var clip = PickRandomLoadedClip();
             if (clip == null)
             {
-                HudBreakoutPlugin.Log.LogError("Hit audio preview could not play: no clips loaded.");
+                HudBreakoutPlugin.LogSource.LogError("Hit audio preview could not play: no clips loaded.");
                 return;
             }
             PlayClip(clip);
@@ -114,7 +116,7 @@ namespace HudBreakout
                 if (!_listenerWarningLogged)
                 {
                     _listenerWarningLogged = true;
-                    HudBreakoutPlugin.Log.LogError("Cannot play hit audio because there is no active AudioListener.");
+                    HudBreakoutPlugin.LogSource.LogError("Cannot play hit audio because there is no active AudioListener.");
                 }
                 return;
             }
@@ -142,7 +144,7 @@ namespace HudBreakout
 
             if (!_source.isActiveAndEnabled)
             {
-                HudBreakoutPlugin.Log.LogError("Cannot play hit audio because its AudioSource is disabled.");
+                HudBreakoutPlugin.LogSource.LogError("Cannot play hit audio because its AudioSource is disabled.");
                 return;
             }
 
@@ -155,7 +157,7 @@ namespace HudBreakout
                 if (!_playbackFailureLogged)
                 {
                     _playbackFailureLogged = true;
-                    HudBreakoutPlugin.Log.LogError("Failed to play hit audio '" + clip.name + "': " + ex);
+                    HudBreakoutPlugin.LogSource.LogError("Failed to play hit audio '" + clip.name + "': " + ex);
                 }
             }
         }
@@ -189,7 +191,7 @@ namespace HudBreakout
         {
             if (!File.Exists(path))
             {
-                HudBreakoutPlugin.Log.LogError("Hit audio file not found: " + path);
+                HudBreakoutPlugin.LogSource.LogError("Hit audio file not found: " + path);
                 return null;
             }
 
@@ -272,7 +274,7 @@ namespace HudBreakout
             }
             catch (Exception ex)
             {
-                HudBreakoutPlugin.Log.LogError("Failed to load hit audio '" + path + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("Failed to load hit audio '" + path + "': " + ex.Message);
                 return null;
             }
         }

@@ -1,6 +1,6 @@
 # HudBreakout
 
-HudBreakout is a clean, lightweight HUD for SPT 4.1.5. Out of the box, the `Minimal` theme gives you a 7-part health silhouette, compact vitals, active effect icons, weapon and ammo details, movement stats, a crisp hit marker, and an unboxed kill feed.
+HudBreakout is a clean, lightweight HUD for SPT 5.0. Out of the box, the `Minimal` theme gives you a 7-part health silhouette, compact vitals, active effect icons, weapon and ammo details, movement stats, a crisp hit marker, and an unboxed kill feed.
 
 ## Customize a Theme
 
@@ -37,7 +37,7 @@ HudBreakout maintains an average overhead of just 0.03 ms per frame, accounting 
 
 ## Building and Installing
 
-Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and Fika are installed. If you have your SPT directory configured in the project, both DLLs auto-deploy there during the build. Extra `dotnet build` arguments can be passed to the batch file, such as `build-release.bat -p:SptPath=D:\SPT`.
+Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and a compatible Fika installation are present. The projects default to `F:\SPT-5.0-BE`; both DLLs auto-deploy there during a build when its BepInEx plugins folder exists. Override the game directory with `-p:SptPath=D:\SPT` when building for another installation.
 
 The package also includes the `Audio` folder used for hit sounds. On a successful hit, HudBreakout plays `bullet-hit.wav`; headshots use `bullet-headshot.wav`, and lethal hits use `bullet-kill.wav` (which takes priority on a lethal headshot).
 

@@ -13,7 +13,7 @@ namespace HudBreakout
                 "ui/fonts/jovanny lemonad - bender normal sdf");
             if (!BenderNormal)
             {
-                HudBreakoutPlugin.Log.LogError(
+                HudBreakoutPlugin.LogSource.LogError(
                     "Could not load Tarkov's Bender Normal font asset; HUD text will use TextMeshPro's default.");
             }
         }

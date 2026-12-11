@@ -64,7 +64,7 @@ namespace HudBreakout
 
             if (!Catalogs.TryGetValue("en", out _english))
             {
-                HudBreakoutPlugin.Log.LogError("Required English localization catalog not found in '" + _directory + "'.");
+                HudBreakoutPlugin.LogSource.LogError("Required English localization catalog not found in '" + _directory + "'.");
                 _english = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             }
             SetLanguage(language);
@@ -83,7 +83,7 @@ namespace HudBreakout
 
             _current = _english;
             if (resolved != "en")
-                HudBreakoutPlugin.Log.LogWarning("Localization catalog '" + resolved + "' unavailable; using English.");
+                HudBreakoutPlugin.LogSource.LogWarning("Localization catalog '" + resolved + "' unavailable; using English.");
         }
 
         public static string Get(string key, string fallback = null)
@@ -95,7 +95,7 @@ namespace HudBreakout
             if (fallback != null) return fallback;
 
             if (MissingKeys.Add(key))
-                HudBreakoutPlugin.Log.LogWarning("Localization key '" + key + "' is missing; displaying the key.");
+                HudBreakoutPlugin.LogSource.LogWarning("Localization key '" + key + "' is missing; displaying the key.");
             return key;
         }
 
@@ -172,19 +172,19 @@ namespace HudBreakout
             }
             catch (IOException ex)
             {
-                HudBreakoutPlugin.Log.LogError("Could not read localization catalog '" + path + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("Could not read localization catalog '" + path + "': " + ex.Message);
             }
             catch (UnauthorizedAccessException ex)
             {
-                HudBreakoutPlugin.Log.LogError("Could not access localization catalog '" + path + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("Could not access localization catalog '" + path + "': " + ex.Message);
             }
             catch (XmlException ex)
             {
-                HudBreakoutPlugin.Log.LogError("Invalid localization XML '" + path + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("Invalid localization XML '" + path + "': " + ex.Message);
             }
             catch (InvalidDataException ex)
             {
-                HudBreakoutPlugin.Log.LogError("Invalid localization catalog '" + path + "': " + ex.Message);
+                HudBreakoutPlugin.LogSource.LogError("Invalid localization catalog '" + path + "': " + ex.Message);
             }
 
             return catalog;
