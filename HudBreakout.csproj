@@ -11,7 +11,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <DebugType>embedded</DebugType>
-    <SptPath Condition="'$(SptPath)' == ''">F:\SPT-5.0-BE</SptPath>
+    <SptPath Condition="'$(SptPath)' == ''">F:\SPT-5.0</SptPath>
     <Interop>$(SptPath)\BepInEx\interop</Interop>
     <BepInExCore>$(SptPath)\BepInEx\core</BepInExCore>
   </PropertyGroup>
@@ -44,9 +44,9 @@
     <Reference Include="0Harmony"><HintPath>$(BepInExCore)\0Harmony.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 
-  <Target Name="ValidateSptPath" BeforeTargets="ResolveReferences">
+  <Target Name="ValidateSptPath" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(Interop)\Assembly-CSharp.dll')"
-           Text="SPT 5.0 game interop assemblies not found under '$(Interop)'. Set SptPath to the SPT 5.0 installation directory." />
+           Text="SPT 5.0 IL2CPP interop assemblies are missing under '$(Interop)'. Start SPT 5.0 through its launcher and let BepInEx finish its first startup/interoperability generation, then build again. Set SptPath to the game installation directory if needed." />
     <Error Condition="!Exists('$(BepInExCore)\BepInEx.Unity.IL2CPP.dll')"
            Text="BepInEx IL2CPP assemblies not found under '$(BepInExCore)'. Set SptPath to the SPT 5.0 installation directory." />
   </Target>

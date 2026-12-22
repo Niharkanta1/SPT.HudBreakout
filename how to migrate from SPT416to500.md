@@ -2,7 +2,7 @@
 
 This document describes the migration of HudBreakout from SPT 4.1.6 to SPT 5.0. The important change is that this is not just a version or reference-path update: the SPT 5.0 installation used for this migration runs Tarkov through IL2CPP and BepInEx on .NET 10, while the old project targeted .NET Framework 4.7.2 and referenced the Mono-managed game assemblies.
 
-The examples use the installation path `F:\SPT-5.0-BE`. Change it to match your own SPT 5.0 directory.
+The examples use the installation path `F:\SPT-5.0`. Change it to match your own SPT 5.0 directory.
 
 ## 1. Identify the target installation
 
@@ -16,7 +16,7 @@ Before editing the project, inspect the SPT 5.0 directory and establish:
 For the SPT 5.0 installation used for HudBreakout, the relevant layout was:
 
 ```text
-F:\SPT-5.0-BE\
+F:\SPT-5.0\
   BepInEx\
     core\
       0Harmony.dll
@@ -48,7 +48,7 @@ The main project properties now follow this pattern:
 
 ```xml
 <TargetFramework>net10.0</TargetFramework>
-<SptPath Condition="'$(SptPath)' == ''">F:\SPT-5.0-BE</SptPath>
+<SptPath Condition="'$(SptPath)' == ''">F:\SPT-5.0</SptPath>
 <Interop>$(SptPath)\BepInEx\interop</Interop>
 <BepInExCore>$(SptPath)\BepInEx\core</BepInExCore>
 ```
@@ -139,7 +139,7 @@ A successful compile only verifies that the companion builds against the availab
 Build the main project in Release mode:
 
 ```powershell
-dotnet build HudBreakout.csproj -c Release -p:SptPath=F:\SPT-5.0-BE
+dotnet build HudBreakout.csproj -c Release -p:SptPath=F:\SPT-5.0
 ```
 
 The main project builds the companion, packages the DLLs and mod assets, and deploys to `BepInEx\plugins\HudBreakout` when the configured SPT install has a BepInEx plugins directory.

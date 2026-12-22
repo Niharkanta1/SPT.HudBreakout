@@ -37,7 +37,7 @@ HudBreakout maintains an average overhead of just 0.03 ms per frame, accounting 
 
 ## Building and Installing
 
-Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and a compatible Fika installation are present. The projects default to `F:\SPT-5.0-BE`; both DLLs auto-deploy there during a build when its BepInEx plugins folder exists. Override the game directory with `-p:SptPath=D:\SPT` when building for another installation.
+Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and a compatible Fika installation are present. The projects default to `F:\SPT-5.0`; both DLLs auto-deploy there during a build when its BepInEx plugins folder exists. Override the game directory with `-p:SptPath=D:\SPT` when building for another installation.
 
 The package also includes the `Audio` folder used for hit sounds. On a successful hit, HudBreakout plays `bullet-hit.wav`; headshots use `bullet-headshot.wav`, and lethal hits use `bullet-kill.wav` (which takes priority on a lethal headshot).
 
@@ -69,12 +69,12 @@ Stamina and vitals bars use PNG background and fill sprites. Set `staminaBarBack
 
 All icons are transparent PNGs sitting in `Themes/Minimal/Icons/`. If your custom theme is missing an icon, HudBreakout falls back to the Minimal theme's PNG, and then to a generic `default.png`.
 
-| UI Panel      | XML Attributes & Default Files                                                                                                                                                                     |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Effects**   | Each effect accepts an optional `*Icon` attribute (for example `lightBleedIcon`, `freshWoundIcon`, `painIcon`, `buffIcon`). Missing files fall back to Minimal's matching PNG, then `default.png`. |
-| **Equipment** | `weaponIcon` (weapon.png), `ammoIcon` (ammo.png), `grenadeIcon` (grenade.png), `medicalIcon`, `foodDrinkIcon`, `handIcon`, `magazineIcon` (item_*.png). Defaults automatically scale ammo size and weapon type based on what you have equipped.                             |
-| **Movement**  | `stanceIcon` (stance_stand.png), `sprintIcon` (stance_sprint.png), `speedIcon0`-`5` (six volume-level PNGs for speed tiers), `staminaIcon` / `handsStaminaIcon` (stamina.png)                      |
-| **Combat**    | `HitMarker`: `image` (hit_marker_x.png), `crossImage` (hit_marker_cross.png). `DamageDirection`: `image` (damage_direction.png)                                                                    |
+| UI Panel      | XML Attributes & Default Files                                                                                                                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Effects**   | Each effect accepts an optional `*Icon` attribute (for example `lightBleedIcon`, `freshWoundIcon`, `painIcon`, `buffIcon`). Missing files fall back to Minimal's matching PNG, then `default.png`.                                                |
+| **Equipment** | `weaponIcon` (weapon.png), `ammoIcon` (ammo.png), `grenadeIcon` (grenade.png), `medicalIcon`, `foodDrinkIcon`, `handIcon`, `magazineIcon` (item\_\*.png). Defaults automatically scale ammo size and weapon type based on what you have equipped. |
+| **Movement**  | `stanceIcon` (stance_stand.png), `sprintIcon` (stance_sprint.png), `speedIcon0`-`5` (six volume-level PNGs for speed tiers), `staminaIcon` / `handsStaminaIcon` (stamina.png)                                                                     |
+| **Combat**    | `HitMarker`: `image` (hit_marker_x.png), `crossImage` (hit_marker_cross.png). `DamageDirection`: `image` (damage_direction.png)                                                                                                                   |
 
 To hide panel icons but keep their text, set `<Icons enabled="false"/>` in your XML.
 
