@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">Körpersilhouette, Gesundheit, Energie und Flüssigkeit.</Text>
   <Text key="settings.show_hit_marker">Markierung, wenn du einen Gegner triffst.</Text>
   <Text key="settings.play_hit_sounds">Spielt Audiosignale für Treffer, Kopftreffer und Kills ab.</Text>
-  <Text key="settings.show_damage_numbers">Schwebende Schadenszahlen am Einschlagpunkt.</Text>
+  <Text key="settings.show_damage_numbers">Schwebende Schadenszahlen über der Trefferanzeige.</Text>
   <Text key="settings.show_kill_feed">Kill-Zeilen mit Waffe, Entfernung und Körperteil.</Text>
   <Text key="settings.show_damage_direction">Anzeigen, die zeigen, woher der Schaden kam.</Text>
   <Text key="settings.show_silhouette">Zeigt die siebenteilige Gesundheitssilhouette an oder blendet sie aus.</Text>

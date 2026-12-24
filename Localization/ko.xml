@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">신체 실루엣, 체력, 에너지, 수분.</Text>
   <Text key="settings.show_hit_marker">적을 맞혔을 때 표시되는 마커.</Text>
   <Text key="settings.play_hit_sounds">히트, 헤드샷, 킬 효과음을 재생합니다.</Text>
-  <Text key="settings.show_damage_numbers">타격 지점에 떠오르는 대미지 숫자.</Text>
+  <Text key="settings.show_damage_numbers">히트 마커 위에 떠오르는 대미지 숫자.</Text>
   <Text key="settings.show_kill_feed">무기, 거리, 신체 부위가 포함된 킬 기록.</Text>
   <Text key="settings.show_damage_direction">대미지를 받은 방향을 가리키는 표시기.</Text>
   <Text key="settings.show_silhouette">7개 부위 체력 실루엣을 표시하거나 숨깁니다.</Text>

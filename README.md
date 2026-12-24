@@ -37,7 +37,7 @@ HudBreakout maintains an average overhead of just 0.03 ms per frame, accounting 
 
 ## Building and Installing
 
-Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and a compatible Fika installation are present. The projects default to `F:\SPT-5.0`; both DLLs auto-deploy there during a build when its BepInEx plugins folder exists. Override the game directory with `-p:SptPath=D:\SPT` when building for another installation.
+Run `build-release.bat` (or `dotnet build HudBreakout.csproj -c Release`) to create a release zip containing the plugin DLL and themes inside the `BepInEx/plugins/HudBreakout` folder, ready to extract straight into your SPT directory. The build also produces `HudBreakout-FikaPatch.dll`, an optional companion loaded only when both HudBreakout and Fika 3.0.0 or newer are present. The projects default to `F:\SPT-5.0`; both DLLs auto-deploy there during a build when its BepInEx plugins folder exists. Override the game directory with `-p:SptPath=D:\SPT` when building for another installation.
 
 The package also includes the `Audio` folder used for hit sounds. On a successful hit, HudBreakout plays `bullet-hit.wav`; headshots use `bullet-headshot.wav`, and lethal hits use `bullet-kill.wav` (which takes priority on a lethal headshot).
 

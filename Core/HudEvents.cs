@@ -8,7 +8,6 @@ namespace HudBreakout
     {
         public float Damage;
         public EBodyPart Part;
-        public Vector3 Point;
         public bool Killed;
     }
 

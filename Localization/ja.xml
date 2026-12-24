@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">身体シルエット、体力、エネルギー、水分。</Text>
   <Text key="settings.show_hit_marker">敵に命中したときのマーカー。</Text>
   <Text key="settings.play_hit_sounds">ヒット、ヘッドショット、キルの効果音を再生します。</Text>
-  <Text key="settings.show_damage_numbers">着弾点に浮かぶダメージ数値。</Text>
+  <Text key="settings.show_damage_numbers">ヒットマーカーの上に浮かぶダメージ数値。</Text>
   <Text key="settings.show_kill_feed">武器、距離、部位を含むキルログ。</Text>
   <Text key="settings.show_damage_direction">ダメージを受けた方向を指すインジケーター。</Text>
   <Text key="settings.show_silhouette">7部位の体力シルエットの表示/非表示を切り替えます。</Text>

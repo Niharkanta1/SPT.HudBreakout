@@ -13,7 +13,8 @@ namespace HudBreakout.FikaPatch
 {
     [BepInPlugin("com.deadwolf.hudbreakout.fikapatch", "HudBreakout Fika Patch", PluginInfo.Version)]
     [BepInDependency("com.deadwolf.hudbreakout")]
-    [BepInDependency("com.fika.core")]
+    // Hooks verified against Fika.Core 3.0.0 (ObservedPlayer.ApplyShot/ApplyClientShot, CoopGame.Extract)
+    [BepInDependency("com.fika.core", ">=3.0.0")]
     public sealed class FikaPatchPlugin : BasePlugin
     {
         public override void Load()

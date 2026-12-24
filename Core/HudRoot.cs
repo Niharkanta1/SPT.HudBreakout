@@ -151,13 +151,6 @@ namespace HudBreakout
             HudBreakoutPlugin.HitAudio?.OnHit(e);
         }
 
-        public static Vector2 ScreenToLocal(Vector2 screenPos)
-        {
-            if (!Canvas) return Vector2.zero;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(Canvas, screenPos, null, out var local);
-            return local;
-        }
-
         private void Update()
         {
             if (Settings.Language.Value != _builtLanguage)

@@ -65,7 +65,6 @@ namespace HudBreakout
             {
                 Damage = damageInfo.Damage,
                 Part = bodyPartType,
-                Point = damageInfo.HitPoint,
                 Killed = !victim.HealthController.IsAlive
             });
         }

@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">Силуэт тела, здоровье, энергия и гидратация.</Text>
   <Text key="settings.show_hit_marker">Маркер при попадании по врагу.</Text>
   <Text key="settings.play_hit_sounds">Звуковые сигналы попадания, попадания в голову и убийства.</Text>
-  <Text key="settings.show_damage_numbers">Плавающие числа урона в точке попадания.</Text>
+  <Text key="settings.show_damage_numbers">Плавающие числа урона над маркером попадания.</Text>
   <Text key="settings.show_kill_feed">Строки убийств с оружием, дистанцией и частью тела.</Text>
   <Text key="settings.show_damage_direction">Индикаторы, указывающие, откуда пришёл урон.</Text>
   <Text key="settings.show_silhouette">Показывать или скрывать силуэт здоровья из семи частей.</Text>

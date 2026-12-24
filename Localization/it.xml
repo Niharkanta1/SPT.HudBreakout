@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">Silhouette del corpo, salute, energia e idratazione.</Text>
   <Text key="settings.show_hit_marker">Indicatore quando colpisci un nemico.</Text>
   <Text key="settings.play_hit_sounds">Riproduce i segnali audio di colpo, colpo alla testa e uccisione.</Text>
-  <Text key="settings.show_damage_numbers">Numeri del danno fluttuanti nel punto d'impatto.</Text>
+  <Text key="settings.show_damage_numbers">Numeri del danno fluttuanti sopra l'indicatore di colpo.</Text>
   <Text key="settings.show_kill_feed">Righe delle uccisioni con arma, distanza e parte del corpo.</Text>
   <Text key="settings.show_damage_direction">Indicatori che puntano alla provenienza del danno.</Text>
   <Text key="settings.show_silhouette">Mostra o nasconde la silhouette della salute a sette parti.</Text>

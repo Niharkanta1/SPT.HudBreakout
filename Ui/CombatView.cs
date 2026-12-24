@@ -80,7 +80,7 @@ namespace HudBreakout
             _numbersShow = damageNumbers.GetBoolean("show", true);
             _numberLife = PositiveOrDefault(damageNumbers.GetFloat("life", 0.9f), 0.9f);
             _numberRise = damageNumbers.GetFloat("rise", 70f);
-            _numberSpawnRise = damageNumbers.GetFloat("spawnRise", 50f); // px above the hit point
+            _numberSpawnRise = damageNumbers.GetFloat("spawnRise", 50f); // px above the hit marker
             _numberColors = ReadColors(damageNumbers, theme);
 
             _directionShow = damageDirection.GetBoolean("show", true);
@@ -136,6 +136,7 @@ namespace HudBreakout
 
         private static Vector2 MarkerOffset => new Vector2(Settings.HitMarkerX.Value, Settings.HitMarkerY.Value);
         private static Vector2 NumberOffset => new Vector2(Settings.DamageNumbersX.Value, Settings.DamageNumbersY.Value);
+        private Vector2 NumberOrigin => MarkerOffset + NumberOffset + new Vector2(0, _numberSpawnRise);
         private static Vector2 DirectionOffset =>
             new Vector2(Settings.DamageDirectionX.Value, Settings.DamageDirectionY.Value);
 
@@ -177,22 +178,12 @@ namespace HudBreakout
 
             if (!CanShowNumbers || hitEvent.Damage < 0.5f) return;
 
-            // number spawns at the impact point, or the screen center if it's behind the camera
-            var position = Vector2.zero;
-            var cam = Camera.main;
-            if (cam != null)
-            {
-                var screen = cam.WorldToScreenPoint(hitEvent.Point);
-                if (screen.z > 0) position = HudRoot.ScreenToLocal(screen);
-            }
-
             var number = NextNumber();
             number.Age = 0f;
             number.Life = _numberLife * (hitEvent.Killed ? 1.4f : 1f);
 
-            // spawn above the hit point, with a random offset so multiple hits don't overlap
-            number.Start = position + NumberOffset + new Vector2(0, _numberSpawnRise)
-                           + new Vector2(Random.Range(-25f, 25f), Random.Range(-10f, 15f));
+            // random offset so multiple hits don't overlap, never downward so it stays clear of the marker
+            number.Start = NumberOrigin + new Vector2(Random.Range(-25f, 25f), Random.Range(0f, 15f));
             number.Drift = Random.Range(-15f, 15f);
             number.Text.text = Mathf.RoundToInt(hitEvent.Damage).ToString();
             number.Text.color = _numberColors.Pick(hitEvent.Killed, headshot);
@@ -226,7 +217,7 @@ namespace HudBreakout
             var number = NextNumber();
             number.Age = 0f;
             number.Life = 2f;
-            number.Start = NumberOffset + new Vector2(0, _numberSpawnRise);
+            number.Start = NumberOrigin;
             number.Drift = 0;
             number.Text.text = "42";
             number.Text.color = _theme.Text;

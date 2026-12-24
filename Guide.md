@@ -195,7 +195,7 @@
 
   The F12 **Hit Marker Thickness** overrides XML thickness when greater than zero (config range `0` to `8`; `0` uses the theme value). Marker X/Y offsets are available under **Element Positions**.
 
-  `<DamageNumbers>` accepts `show`, `size` (font size), `life` (seconds shown), `rise` (travel distance), and `spawnRise` (initial rise above the hit point). Damage-number colors are `color`, `headshotColor`, and `killColor`. Use the F12 visibility switch and Element Positions offsets to adjust visibility and placement.
+  `<DamageNumbers>` accepts `show`, `size` (font size), `life` (seconds shown), `rise` (travel distance), and `spawnRise` (starting height above the hit marker, in HUD pixels). Damage-number colors are `color`, `headshotColor`, and `killColor`. Use the F12 visibility switch and Element Positions offsets to adjust visibility and placement.
 
   `<DamageDirection>` accepts `show`, `image`, `radius` (distance from screen center), `length` (icon length), `life` (seconds shown), and `color`. Its image is loaded from the theme's `Icons` folder with the same fallback behavior as other icons. It is not shown when `<Icons enabled="false"/>`.
 

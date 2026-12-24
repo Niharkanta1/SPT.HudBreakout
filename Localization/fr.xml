@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">Silhouette du corps, santé, énergie et hydratation.</Text>
   <Text key="settings.show_hit_marker">Marqueur affiché lorsque vous touchez un ennemi.</Text>
   <Text key="settings.play_hit_sounds">Joue les signaux sonores de touche, de tir à la tête et d'élimination.</Text>
-  <Text key="settings.show_damage_numbers">Chiffres de dégâts flottants au point d'impact.</Text>
+  <Text key="settings.show_damage_numbers">Chiffres de dégâts flottants au-dessus du marqueur de touche.</Text>
   <Text key="settings.show_kill_feed">Lignes d'élimination avec l'arme, la distance et la partie du corps.</Text>
   <Text key="settings.show_damage_direction">Indicateurs pointant vers l'origine des dégâts.</Text>
   <Text key="settings.show_silhouette">Affiche ou masque la silhouette de santé à sept parties.</Text>

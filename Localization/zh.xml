@@ -37,7 +37,7 @@
   <Text key="settings.show_vitals_panel">人体轮廓、生命值、能量和水分。</Text>
   <Text key="settings.show_hit_marker">击中敌人时显示的标记。</Text>
   <Text key="settings.play_hit_sounds">播放命中、爆头和击杀的音效提示。</Text>
-  <Text key="settings.show_damage_numbers">在命中点显示浮动的伤害数字。</Text>
+  <Text key="settings.show_damage_numbers">在命中标记上方显示浮动的伤害数字。</Text>
   <Text key="settings.show_kill_feed">显示包含武器、距离和命中部位的击杀记录。</Text>
   <Text key="settings.show_damage_direction">指示伤害来源方向的标识。</Text>
   <Text key="settings.show_silhouette">显示或隐藏七部位生命值人体轮廓。</Text>
