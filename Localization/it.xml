@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">Riproduci suoni di colpo</Text>
   <Text key="settings.name.show_damage_numbers">Mostra numeri del danno</Text>
   <Text key="settings.name.show_kill_feed">Mostra feed delle uccisioni</Text>
+  <Text key="settings.name.show_kill_feed_icons">Mostra icone nel feed delle uccisioni</Text>
+  <Text key="settings.name.kill_feed_names">Nomi nel feed delle uccisioni</Text>
   <Text key="settings.name.show_damage_direction">Mostra direzione del danno</Text>
   <Text key="settings.name.show_silhouette">Mostra silhouette</Text>
   <Text key="settings.name.show_health_label">Mostra etichetta salute</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">Riproduce i segnali audio di colpo, colpo alla testa e uccisione.</Text>
   <Text key="settings.show_damage_numbers">Numeri del danno fluttuanti sopra l'indicatore di colpo.</Text>
   <Text key="settings.show_kill_feed">Righe delle uccisioni con arma, distanza e parte del corpo.</Text>
+  <Text key="settings.show_kill_feed_icons">Mostra un'icona con il tipo di vittima (USEC, BEAR, Scav, boss...) davanti a ogni uccisione. Non appare nei temi con le icone disattivate.</Text>
+  <Text key="settings.kill_feed_names">Name: nome della vittima. BotType: il tipo al suo posto, come USEC o RAIDER. Hidden: nessun nome, solo l'icona se attivata.</Text>
   <Text key="settings.show_damage_direction">Indicatori che puntano alla provenienza del danno.</Text>
   <Text key="settings.show_silhouette">Mostra o nasconde la silhouette della salute a sette parti.</Text>
   <Text key="settings.show_health_label">Mostra o nasconde l'etichetta Salute.</Text>
@@ -225,4 +229,13 @@
   <Text key="killfeed.headshot">COLPO ALLA TESTA</Text>
   <Text key="killfeed.unknown">SCONOSCIUTO</Text>
   <Text key="killfeed.distance_unit">m</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">SCAV</Text>
+  <Text key="killfeed.type.raider">RAIDER</Text>
+  <Text key="killfeed.type.blackdivision">BLACK DIVISION</Text>
+  <Text key="killfeed.type.boss">BOSS</Text>
+  <Text key="killfeed.type.guard">GUARDIA</Text>
+  <Text key="killfeed.type.cultist">CULTISTA</Text>
+  <Text key="killfeed.type.rogue">ROGUE</Text>
 </Localization>

@@ -73,25 +73,38 @@ namespace HudBreakout
     [HarmonyPatch(typeof(Player), nameof(Player.OnBeenKilledByAggressor))]
     internal static class KilledPatch
     {
+        // Fika puts every human in this group, bots never get it
+        private const string FikaGroup = "Fika";
+
         [HarmonyPostfix]
         private static void Postfix(Player __instance, IPlayer aggressor, DamageInfo damageInfo, EBodyPart bodyPart)
+        {
+            RaiseKill(__instance, aggressor, damageInfo, bodyPart);
+        }
+
+        internal static void RaiseKill(Player victim, IPlayer aggressor, DamageInfo damageInfo, EBodyPart bodyPart)
         {
             try
             {
                 var player = HudRoot.MainPlayer;
-                if (player == null || aggressor == null || aggressor.ProfileId != player.ProfileId || __instance == player)
-                    return;
+                if (player == null || aggressor == null || victim == player) return;
 
-                var info = __instance.Profile.Info;
+                // teammates only count when they kill bots
+                var byTeammate = aggressor.ProfileId != player.ProfileId;
+                if (byTeammate && (aggressor.GroupId != FikaGroup || victim.GroupId == FikaGroup)) return;
+
+                var info = victim.Profile.Info;
                 HudEvents.Raise(new KillEvent
                 {
-                    Name = HudLocalization.Localized(__instance.Profile.Nickname),
+                    Name = HudLocalization.Localized(victim.Profile.Nickname),
                     Weapon = HudLocalization.Localized(damageInfo.Weapon?.ShortName ?? ""),
                     Part = bodyPart,
-                    Distance = Vector3.Distance(aggressor.Position, __instance.Position),
+                    Distance = Vector3.Distance(aggressor.Position, victim.Position),
                     Level = info.Level,
                     Headshot = bodyPart == EBodyPart.Head,
-                    Tag = GetTag(__instance)
+                    ByTeammate = byTeammate,
+                    Tag = GetTag(victim),
+                    Type = GetVictimType(info.Side, info.Settings.Role)
                 });
             }
             catch (Exception ex)
@@ -106,6 +119,38 @@ namespace HudBreakout
             if (info.Settings.Role.ToString().StartsWith("boss", StringComparison.OrdinalIgnoreCase)) return "BOSS";
             if (!victim.IsAI) return "PMC";
             return info.Side == EPlayerSide.Savage ? "SCAV" : "PMC BOT";
+        }
+
+        private static VictimType GetVictimType(EPlayerSide side, WildSpawnType role)
+        {
+            // PMCs first: real players carry a leftover scav role
+            if (side == EPlayerSide.Usec) return VictimType.Usec;
+            if (side == EPlayerSide.Bear) return VictimType.Bear;
+
+            switch (role)
+            {
+                case WildSpawnType.pmcUSEC: return VictimType.Usec;
+                case WildSpawnType.pmcBEAR: return VictimType.Bear;
+                case WildSpawnType.pmcBot: return VictimType.Raider;
+                case WildSpawnType.exUsec:
+                case WildSpawnType.exUsecFree: return VictimType.Rogue;
+                // roles whose names don't match what they are
+                case WildSpawnType.followerBigPipe:
+                case WildSpawnType.followerBirdEye:
+                case WildSpawnType.peacefullZryachiyEvent:
+                case WildSpawnType.ravangeZryachiyEvent: return VictimType.Boss;
+                case WildSpawnType.bossBoarSniper:
+                case WildSpawnType.tagillaHelperAgro: return VictimType.Guard;
+                case WildSpawnType.sectactPriestEvent: return VictimType.Cultist;
+            }
+
+            var name = role.ToString();
+            // before boss/follower, bossBullyBlackDiv and friends are regular Black Division squads
+            if (name.IndexOf("blackDiv", StringComparison.OrdinalIgnoreCase) >= 0) return VictimType.BlackDivision;
+            if (name.StartsWith("boss", StringComparison.OrdinalIgnoreCase)) return VictimType.Boss;
+            if (name.StartsWith("follower", StringComparison.OrdinalIgnoreCase)) return VictimType.Guard;
+            if (name.StartsWith("sectant", StringComparison.OrdinalIgnoreCase)) return VictimType.Cultist;
+            return VictimType.Scav;
         }
     }
 

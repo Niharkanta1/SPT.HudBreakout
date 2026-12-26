@@ -44,7 +44,17 @@
 
   <Icons enabled="true" />
 
+  <!-- kill*: victim icons in the kill feed -->
   <IconColors
+      killUsec="#3D8BFF"
+      killBear="#E53935"
+      killScav="#4CAF50"
+      killRaider="#FF8C1A"
+      killRogue="#FFD93B"
+      killBoss="#FF5FA8"
+      killGuard="#A259E6"
+      killCultist="#22D3EE"
+      killBlackDivision="#5B626A"
       weapon="#FFFFFF"
       assaultRifle="#FFFFFF"
       assaultCarbine="#FFFFFF"

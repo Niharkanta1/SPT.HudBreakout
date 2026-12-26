@@ -1,11 +1,13 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using EFT.Ballistics;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace HudBreakout
 {
-    // Text-only kill feed, everything about it comes from the theme
+    // Kill lines with an optional victim type icon in front, the look comes from the theme
     internal class KillFeedView
     {
         private const float LineWidth = 700f;
@@ -15,11 +17,19 @@ namespace HudBreakout
         private const float SlideDistance = 20f;
         private const float SnapAge = 0.02f;   // brand new lines jump straight to their slot
         private const float Smoothing = 12f;
+        private const float IconGap = 4f;
+        private const string TeammatePrefix = "* ";
+
+        // takes the spacing after the name with it, so hidden names don't leave a hole
+        private static readonly Regex NameToken = new Regex(@"\{name\}\s*");
 
         private class Line
         {
             public RectTransform RectTransform;
             public CanvasGroup Group;
+            public TMP_Text Label;
+            public RectTransform Icon; // null when the line has no icon
+            public bool IconPlaced;
             public float Age, VerticalPosition;
         }
 
@@ -30,7 +40,8 @@ namespace HudBreakout
         private readonly Theme _theme;
         private readonly List<Line> _lines = new List<Line>();
         private readonly int _maxLines, _fontSize;
-        private readonly float _lineLifetime, _lineSpacing, _lineHeight, _horizontalAnchor;
+        private readonly float _lineLifetime, _lineSpacing, _lineHeight, _horizontalAnchor, _iconSize;
+        private readonly Color _iconColor;
         private readonly string _format, _headshotFormat;
         private readonly bool _growUpward;
         private readonly TextAnchor _alignment;
@@ -61,6 +72,8 @@ namespace HudBreakout
             _fontSize = settings.GetInt("size", 18);
             _lineSpacing = settings.GetFloat("spacing", 4f);
             _lineHeight = _fontSize + LinePadding;
+            _iconSize = settings.GetFloat("iconSize", _lineHeight);
+            _iconColor = settings.GetColor("iconColor", theme.Text);
 
             _format = settings.GetString("format",
                 TextLocalization.Get("killfeed.format", "{name}  {c:#8d8d8d}{weapon}  {distance}{distanceUnit}  {part}{/c}"));
@@ -77,7 +90,7 @@ namespace HudBreakout
 
         public void OnKill(KillEvent killEvent)
         {
-            _totalKills++;
+            if (!killEvent.ByTeammate) _totalKills++;
             AddLine(killEvent);
         }
 
@@ -87,7 +100,8 @@ namespace HudBreakout
             // goes straight to AddLine so the fake kill doesn't count toward {kills}
             AddLine(new KillEvent
             {
-                Name = "RAIDER",
+                Name = "Hawk",
+                Type = VictimType.Raider,
                 Weapon = "M4A1",
                 Part = EBodyPart.Head,
                 Distance = 42,
@@ -113,17 +127,63 @@ namespace HudBreakout
 
             var group = label.rectTransform.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 0f;
-            _lines.Insert(0, new Line { RectTransform = label.rectTransform, Group = group });
+            _lines.Insert(0, new Line
+            {
+                RectTransform = label.rectTransform,
+                Group = group,
+                Label = label,
+                Icon = AddIcon(label, killEvent.Type)
+            });
 
             while (_lines.Count > _maxLines) RemoveLine(_lines.Count - 1);
         }
 
+        private RectTransform AddIcon(TMP_Text label, VictimType type)
+        {
+            if (!Settings.ShowKillFeedIcons.Value || !_theme.IconsEnabled) return null;
+
+            var sprite = _theme.LoadIconSprite("Icons/kill_" + type.ToString().ToLowerInvariant() + ".png");
+            if (sprite == null) return null;
+
+            // fixed height, the width follows the artwork
+            var width = _iconSize * sprite.rect.width / sprite.rect.height;
+            var color = _theme.IconColor("kill" + type, _iconColor);
+            var icon = UiKit.CreateImage(label.rectTransform, "Icon", sprite, color,
+                new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(width, _iconSize));
+
+            return icon.rectTransform;
+        }
+
+        // Puts the icon right in front of the text, wherever the alignment left it.
+        // TMP can't measure text while inactive, so lines added to a hidden feed wait until it shows
+        private void PlaceIcon(Line line)
+        {
+            if (line.Icon == null || line.IconPlaced || !Root.gameObject.activeInHierarchy) return;
+
+            // preferredWidth includes the margin, so measure before making room for the icon
+            var textWidth = line.Label.preferredWidth;
+            var iconSpace = line.Icon.sizeDelta.x + IconGap;
+            line.Label.margin = new Vector4(iconSpace, 0f, 0f, 0f);
+
+            var freeSpace = LineWidth - iconSpace - textWidth;
+            var alignment = _alignment == TextAnchor.MiddleLeft ? 0f : _alignment == TextAnchor.MiddleRight ? 1f : 0.5f;
+            line.Icon.anchoredPosition = new Vector2(freeSpace * alignment, 0f);
+            line.IconPlaced = true;
+        }
+
+        private static string VictimName(KillEvent killEvent)
+        {
+            if (Settings.KillFeedNames.Value == KillFeedNameMode.BotType)
+                return TextLocalization.Get("killfeed.type." + killEvent.Type.ToString().ToLowerInvariant());
+            return string.IsNullOrEmpty(killEvent.Name) ? TextLocalization.Get("killfeed.unknown") : killEvent.Name;
+        }
+
         private string Fill(string format, KillEvent killEvent)
         {
+            if (Settings.KillFeedNames.Value == KillFeedNameMode.Hidden) format = NameToken.Replace(format, "");
+
             var text = format
-                .Replace("{name}", string.IsNullOrEmpty(killEvent.Name)
-                    ? TextLocalization.Get("killfeed.unknown")
-                    : killEvent.Name)
+                .Replace("{name}", VictimName(killEvent))
                 .Replace("{weapon}", string.IsNullOrEmpty(killEvent.Weapon) ? "" : killEvent.Weapon.ToUpperInvariant())
                 .Replace("{distance}", Mathf.RoundToInt(killEvent.Distance).ToString())
                 .Replace("{distanceUnit}", TextLocalization.Get("killfeed.distance_unit"))
@@ -132,7 +192,7 @@ namespace HudBreakout
                 .Replace("{level}", killEvent.Level.ToString())
                 .Replace("{tag}", killEvent.Tag ?? "")
                 .Replace("{kills}", _totalKills.ToString());
-            return Theme.Rich(text);
+            return (killEvent.ByTeammate ? TeammatePrefix : "") + Theme.Rich(text);
         }
 
         private void PlaceRoot()
@@ -167,6 +227,7 @@ namespace HudBreakout
             for (var index = 0; index < _lines.Count; index++)
             {
                 var line = _lines[index];
+                PlaceIcon(line);
                 var targetY = index * step;
                 line.VerticalPosition = line.Age < SnapAge
                     ? targetY

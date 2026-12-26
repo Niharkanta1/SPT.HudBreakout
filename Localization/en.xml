@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">Play Hit Sounds</Text>
   <Text key="settings.name.show_damage_numbers">Show Damage Numbers</Text>
   <Text key="settings.name.show_kill_feed">Show Kill Feed</Text>
+  <Text key="settings.name.show_kill_feed_icons">Show Kill Feed Icons</Text>
+  <Text key="settings.name.kill_feed_names">Kill Feed Names</Text>
   <Text key="settings.name.show_damage_direction">Show Damage Direction</Text>
   <Text key="settings.name.show_silhouette">Show Silhouette</Text>
   <Text key="settings.name.show_health_label">Show Health Label</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">Play hit, headshot, and kill audio cues.</Text>
   <Text key="settings.show_damage_numbers">Floating damage numbers above the hit marker.</Text>
   <Text key="settings.show_kill_feed">Kill lines with weapon, distance and body part.</Text>
+  <Text key="settings.show_kill_feed_icons">Show an icon for the victim's type (USEC, BEAR, Scav, Boss...) in front of each kill line. Themes with icons disabled don't show it.</Text>
+  <Text key="settings.kill_feed_names">Name: the victim's name. BotType: the type instead, such as USEC or RAIDER. Hidden: no name, only the icon if enabled.</Text>
   <Text key="settings.show_damage_direction">Indicators pointing to where damage came from.</Text>
   <Text key="settings.show_silhouette">Show or hide the seven-part health silhouette.</Text>
   <Text key="settings.show_health_label">Show or hide the Health label.</Text>
@@ -224,4 +228,13 @@
   <Text key="killfeed.headshot">HEADSHOT</Text>
   <Text key="killfeed.unknown">UNKNOWN</Text>
   <Text key="killfeed.distance_unit">m</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">SCAV</Text>
+  <Text key="killfeed.type.raider">RAIDER</Text>
+  <Text key="killfeed.type.blackdivision">BLACK DIVISION</Text>
+  <Text key="killfeed.type.boss">BOSS</Text>
+  <Text key="killfeed.type.guard">GUARD</Text>
+  <Text key="killfeed.type.cultist">CULTIST</Text>
+  <Text key="killfeed.type.rogue">ROGUE</Text>
 </Localization>

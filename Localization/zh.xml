@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">播放命中音效</Text>
   <Text key="settings.name.show_damage_numbers">显示伤害数字</Text>
   <Text key="settings.name.show_kill_feed">显示击杀信息</Text>
+  <Text key="settings.name.show_kill_feed_icons">显示击杀信息图标</Text>
+  <Text key="settings.name.kill_feed_names">击杀信息名称</Text>
   <Text key="settings.name.show_damage_direction">显示伤害方向</Text>
   <Text key="settings.name.show_silhouette">显示人体轮廓</Text>
   <Text key="settings.name.show_health_label">显示生命值标签</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">播放命中、爆头和击杀的音效提示。</Text>
   <Text key="settings.show_damage_numbers">在命中标记上方显示浮动的伤害数字。</Text>
   <Text key="settings.show_kill_feed">显示包含武器、距离和命中部位的击杀记录。</Text>
+  <Text key="settings.show_kill_feed_icons">在每条击杀记录前显示目标类型图标(USEC、BEAR、Scav、Boss等)。禁用图标的主题不会显示。</Text>
+  <Text key="settings.kill_feed_names">Name:目标名称。BotType:以类型代替名称,例如USEC或RAIDER。Hidden:不显示名称,仅显示图标(如已启用)。</Text>
   <Text key="settings.show_damage_direction">指示伤害来源方向的标识。</Text>
   <Text key="settings.show_silhouette">显示或隐藏七部位生命值人体轮廓。</Text>
   <Text key="settings.show_health_label">显示或隐藏生命值标签。</Text>
@@ -225,4 +229,13 @@
   <Text key="killfeed.headshot">爆头</Text>
   <Text key="killfeed.unknown">未知</Text>
   <Text key="killfeed.distance_unit">m</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">SCAV</Text>
+  <Text key="killfeed.type.raider">RAIDER</Text>
+  <Text key="killfeed.type.blackdivision">黑色分队</Text>
+  <Text key="killfeed.type.boss">BOSS</Text>
+  <Text key="killfeed.type.guard">护卫</Text>
+  <Text key="killfeed.type.cultist">邪教徒</Text>
+  <Text key="killfeed.type.rogue">ROGUE</Text>
 </Localization>

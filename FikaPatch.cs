@@ -13,7 +13,7 @@ namespace HudBreakout.FikaPatch
 {
     [BepInPlugin("com.deadwolf.hudbreakout.fikapatch", "HudBreakout Fika Patch", PluginInfo.Version)]
     [BepInDependency("com.deadwolf.hudbreakout")]
-    // Hooks verified against Fika.Core 3.0.0 (ObservedPlayer.ApplyShot/ApplyClientShot, CoopGame.Extract)
+    // Hooks verified against Fika.Core 3.0.0 (ObservedPlayer.ApplyShot/ApplyClientShot/OnBeenKilledByAggressor, CoopGame.Extract)
     [BepInDependency("com.fika.core", ">=3.0.0")]
     public sealed class FikaPatchPlugin : BasePlugin
     {
@@ -27,7 +27,7 @@ namespace HudBreakout.FikaPatch
     [HarmonyPatch]
     internal static class ObservedPlayerHitPatch
     {
-        private const string ObservedPlayerType = "Fika.Core.Main.Players.ObservedPlayer";
+        internal const string ObservedPlayerType = "Fika.Core.Main.Players.ObservedPlayer";
         private static MethodBase[] _targets;
 
         private static bool Prepare()
@@ -74,6 +74,36 @@ namespace HudBreakout.FikaPatch
             {
                 HudBreakoutPlugin.LogSource.LogError("Fika observed-player hit: " + ex);
             }
+        }
+    }
+
+    // On clients bots are ObservedPlayers, and Fika only calls the base game method for your own kills.
+    // That one is covered by KilledPatch, so this only picks up what teammates and other bots killed
+    [HarmonyPatch]
+    internal static class ObservedPlayerKilledPatch
+    {
+        private static MethodBase _target;
+
+        private static bool Prepare()
+        {
+            if (_target != null) return true;
+            if (!IL2CPPChainloader.Instance.Plugins.Any(plugin => plugin.Key == "com.fika.core")) return false;
+
+            var observedPlayer = AccessTools.TypeByName(ObservedPlayerHitPatch.ObservedPlayerType);
+            if (observedPlayer != null)
+                _target = AccessTools.DeclaredMethod(observedPlayer, nameof(Player.OnBeenKilledByAggressor));
+            if (_target == null)
+                HudBreakoutPlugin.LogSource.LogError("Fika observed-player kill method was not found.");
+            return _target != null;
+        }
+
+        private static MethodBase TargetMethod() => _target;
+
+        [HarmonyPostfix]
+        private static void Postfix(Player __instance, IPlayer aggressor, DamageInfo damageInfo, EBodyPart bodyPart)
+        {
+            if (aggressor == null || aggressor.IsYourPlayer) return;
+            KilledPatch.RaiseKill(__instance, aggressor, damageInfo, bodyPart);
         }
     }
 }

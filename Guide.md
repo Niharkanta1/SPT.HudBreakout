@@ -58,6 +58,8 @@
 
   - **Show All HUD** is the master visibility toggle. **Show Vitals Panel**, **Show Effects**, **Show Equipment**, **Show Movement**, **Show Hit Marker**, **Show Damage Numbers**, **Show Kill Feed**, and **Show Damage Direction** control their corresponding sections.
   - Other switches control **Show Silhouette**, the Health/Energy/Hydration labels, **Show Stance**, **Show Volume Indicator**, **Show Weapon Name**, **Show Ammo**, **Show Grenades**, and **Show Stamina Bars**.
+  - **Show Kill Feed Icons** puts an icon for the victim's type in front of each kill line. **Kill Feed Names** picks what stands in for `{name}`: `Name` (the victim's name), `BotType` (`USEC`, `BEAR`, `SCAV`, `RAIDER`, `BLACK DIVISION`, `BOSS`, `GUARD`, `CULTIST`, or `ROGUE`), or `Hidden` (nothing). For icon-only lines, enable the icons and choose `Hidden`. Changes apply to new kill lines.
+  - With Fika, bots killed by teammates also appear, marked with a `*` in front of the text. They do not count toward `{kills}`.
   - **HUD Scale** ranges from `0.5` to `2`; **HUD Opacity** ranges from `0.2` to `1`.
   - **Enable Grid** displays a screen-aligned positioning grid while in a raid.
   - **Layout** sliders nudge whole panels: Vitals, Silhouette, Health, Hydration, Energy, Body Status, Effects, Equipment, and Movement.
@@ -201,7 +203,9 @@
 
   ### Kill feed
 
-  `<KillFeed>` attributes: `show`, `anchor`, `x`, `y`, and `scale` control visibility and placement/scale; `max` sets the number of retained lines; `life` sets each line's lifetime in seconds; `size` sets text size; `spacing` sets line spacing; `grow` is `Up` or `Down`; and `format` / `headshotFormat` specify normal and headshot lines.
+  `<KillFeed>` attributes: `show`, `anchor`, `x`, `y`, and `scale` control visibility and placement/scale; `max` sets the number of retained lines; `life` sets each line's lifetime in seconds; `size` sets text size; `spacing` sets line spacing; `grow` is `Up` or `Down`; and `format` / `headshotFormat` specify normal and headshot lines. `iconSize` sets the victim icon height (default: the line height) and `iconColor` its tint (default: the `text` color). To tint each type separately, as Colorful does, set `killUsec`, `killBear`, `killScav`, `killRaider`, `killRogue`, `killBoss`, `killGuard`, `killCultist`, and `killBlackDivision` on `<IconColors>`.
+
+  Victim icons are `kill_usec.png`, `kill_bear.png`, `kill_scav.png`, `kill_raider.png`, `kill_blackdivision.png`, `kill_boss.png`, `kill_guard.png`, `kill_cultist.png`, and `kill_rogue.png` in the theme's `Icons` folder, falling back to Minimal's. The icon sits at the start of the line and is not shown when `<Icons enabled="false"/>` (as in TextOnly). Enemies without their own icon, such as infected, use the Scav one.
 
   Format text supports `{name}`, `{weapon}`, `{distance}`, `{distanceUnit}`, `{part}`, `{kills}`, `{level}`, and `{tag}` substitutions. Rich-text tags include `{c:#RRGGBB}...{/c}` for color, `{b}...{/b}` for bold, `{i}...{/i}` for italics, and `{size:N}...{/size}` for size. The headshot format supports `{t:killfeed.headshot}` for the localized headshot label. Use F12 **Element Positions** to nudge the feed.
 

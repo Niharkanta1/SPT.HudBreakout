@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">Jouer les sons de touche</Text>
   <Text key="settings.name.show_damage_numbers">Afficher les chiffres de dégâts</Text>
   <Text key="settings.name.show_kill_feed">Afficher le fil des éliminations</Text>
+  <Text key="settings.name.show_kill_feed_icons">Afficher les icônes du fil des éliminations</Text>
+  <Text key="settings.name.kill_feed_names">Noms du fil des éliminations</Text>
   <Text key="settings.name.show_damage_direction">Afficher la direction des dégâts</Text>
   <Text key="settings.name.show_silhouette">Afficher la silhouette</Text>
   <Text key="settings.name.show_health_label">Afficher le libellé Santé</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">Joue les signaux sonores de touche, de tir à la tête et d'élimination.</Text>
   <Text key="settings.show_damage_numbers">Chiffres de dégâts flottants au-dessus du marqueur de touche.</Text>
   <Text key="settings.show_kill_feed">Lignes d'élimination avec l'arme, la distance et la partie du corps.</Text>
+  <Text key="settings.show_kill_feed_icons">Affiche une icône du type de victime (USEC, BEAR, Scav, boss...) devant chaque élimination. Absente des thèmes dont les icônes sont désactivées.</Text>
+  <Text key="settings.kill_feed_names">Name : nom de la victime. BotType : son type à la place, comme USEC ou RAIDER. Hidden : aucun nom, seulement l'icône si elle est activée.</Text>
   <Text key="settings.show_damage_direction">Indicateurs pointant vers l'origine des dégâts.</Text>
   <Text key="settings.show_silhouette">Affiche ou masque la silhouette de santé à sept parties.</Text>
   <Text key="settings.show_health_label">Affiche ou masque le libellé Santé.</Text>
@@ -225,4 +229,13 @@
   <Text key="killfeed.headshot">TIR À LA TÊTE</Text>
   <Text key="killfeed.unknown">INCONNU</Text>
   <Text key="killfeed.distance_unit">m</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">SCAV</Text>
+  <Text key="killfeed.type.raider">RAIDER</Text>
+  <Text key="killfeed.type.blackdivision">BLACK DIVISION</Text>
+  <Text key="killfeed.type.boss">BOSS</Text>
+  <Text key="killfeed.type.guard">GARDE</Text>
+  <Text key="killfeed.type.cultist">CULTISTE</Text>
+  <Text key="killfeed.type.rogue">ROGUE</Text>
 </Localization>

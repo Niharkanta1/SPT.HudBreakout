@@ -7,9 +7,13 @@ using UnityEngine;
 
 namespace HudBreakout
 {
+    internal enum KillFeedNameMode { Name, BotType, Hidden }
+
     internal static class Settings
     {
         public static ConfigEntry<bool> ShowVitals, ShowHitMarker, ShowDamageNumbers, ShowKillFeed, ShowDamageDirection;
+        public static ConfigEntry<bool> ShowKillFeedIcons;
+        public static ConfigEntry<KillFeedNameMode> KillFeedNames;
         public static ConfigEntry<bool> PlayHitSounds;
         public static ConfigEntry<bool> ShowSilhouette, ShowHealthLabel, ShowHydrationLabel, ShowEnergyLabel;
         public static ConfigEntry<bool> ShowAllHud, ShowEffects, ShowEquipment, ShowMovement;
@@ -69,6 +73,9 @@ namespace HudBreakout
             PlayHitSounds = Toggle(cfg, "Play Hit Sounds", "settings.name.play_hit_sounds", "settings.play_hit_sounds");
             ShowDamageNumbers = Toggle(cfg, "Show Damage Numbers", "settings.name.show_damage_numbers", "settings.show_damage_numbers");
             ShowKillFeed = Toggle(cfg, "Show Kill Feed", "settings.name.show_kill_feed", "settings.show_kill_feed");
+            ShowKillFeedIcons = Toggle(cfg, "Show Kill Feed Icons", "settings.name.show_kill_feed_icons", "settings.show_kill_feed_icons");
+            KillFeedNames = cfg.Bind(Main, "Kill Feed Names", KillFeedNameMode.Name,
+                ConfigDescription("settings.name.kill_feed_names", "settings.kill_feed_names"));
             ShowDamageDirection = Toggle(cfg, "Show Damage Direction", "settings.name.show_damage_direction", "settings.show_damage_direction");
             ShowSilhouette = Toggle(cfg, "Show Silhouette", "settings.name.show_silhouette", "settings.show_silhouette");
             ShowHealthLabel = Toggle(cfg, "Show Health Label", "settings.name.show_health_label", "settings.show_health_label");

@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">ヒット音を再生</Text>
   <Text key="settings.name.show_damage_numbers">ダメージ数値を表示</Text>
   <Text key="settings.name.show_kill_feed">キルフィードを表示</Text>
+  <Text key="settings.name.show_kill_feed_icons">キルフィードのアイコンを表示</Text>
+  <Text key="settings.name.kill_feed_names">キルフィードの名前表示</Text>
   <Text key="settings.name.show_damage_direction">ダメージ方向を表示</Text>
   <Text key="settings.name.show_silhouette">シルエットを表示</Text>
   <Text key="settings.name.show_health_label">体力ラベルを表示</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">ヒット、ヘッドショット、キルの効果音を再生します。</Text>
   <Text key="settings.show_damage_numbers">ヒットマーカーの上に浮かぶダメージ数値。</Text>
   <Text key="settings.show_kill_feed">武器、距離、部位を含むキルログ。</Text>
+  <Text key="settings.show_kill_feed_icons">各キルログの先頭に、倒した相手の種類(USEC、BEAR、Scav、ボスなど)のアイコンを表示します。アイコンが無効なテーマでは表示されません。</Text>
+  <Text key="settings.kill_feed_names">Name: 相手の名前。BotType: 名前の代わりにUSECやRAIDERなどの種類。Hidden: 名前なし(有効ならアイコンのみ)。</Text>
   <Text key="settings.show_damage_direction">ダメージを受けた方向を指すインジケーター。</Text>
   <Text key="settings.show_silhouette">7部位の体力シルエットの表示/非表示を切り替えます。</Text>
   <Text key="settings.show_health_label">体力ラベルの表示/非表示を切り替えます。</Text>
@@ -225,4 +229,13 @@
   <Text key="killfeed.headshot">ヘッドショット</Text>
   <Text key="killfeed.unknown">不明</Text>
   <Text key="killfeed.distance_unit">m</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">SCAV</Text>
+  <Text key="killfeed.type.raider">RAIDER</Text>
+  <Text key="killfeed.type.blackdivision">BLACK DIVISION</Text>
+  <Text key="killfeed.type.boss">ボス</Text>
+  <Text key="killfeed.type.guard">護衛</Text>
+  <Text key="killfeed.type.cultist">カルティスト</Text>
+  <Text key="killfeed.type.rogue">ローグ</Text>
 </Localization>

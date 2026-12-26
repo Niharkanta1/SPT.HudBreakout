@@ -11,6 +11,8 @@
   <Text key="settings.name.play_hit_sounds">Воспроизводить звуки попаданий</Text>
   <Text key="settings.name.show_damage_numbers">Показывать числа урона</Text>
   <Text key="settings.name.show_kill_feed">Показывать ленту убийств</Text>
+  <Text key="settings.name.show_kill_feed_icons">Показывать значки в ленте убийств</Text>
+  <Text key="settings.name.kill_feed_names">Имена в ленте убийств</Text>
   <Text key="settings.name.show_damage_direction">Показывать направление урона</Text>
   <Text key="settings.name.show_silhouette">Показывать силуэт</Text>
   <Text key="settings.name.show_health_label">Показывать метку здоровья</Text>
@@ -39,6 +41,8 @@
   <Text key="settings.play_hit_sounds">Звуковые сигналы попадания, попадания в голову и убийства.</Text>
   <Text key="settings.show_damage_numbers">Плавающие числа урона над маркером попадания.</Text>
   <Text key="settings.show_kill_feed">Строки убийств с оружием, дистанцией и частью тела.</Text>
+  <Text key="settings.show_kill_feed_icons">Показывает перед каждой строкой значок типа жертвы (USEC, BEAR, Дикий, босс...). Не отображается в темах с отключёнными значками.</Text>
+  <Text key="settings.kill_feed_names">Name: имя жертвы. BotType: вместо имени тип, например USEC или РЕЙДЕР. Hidden: без имени, только значок, если он включён.</Text>
   <Text key="settings.show_damage_direction">Индикаторы, указывающие, откуда пришёл урон.</Text>
   <Text key="settings.show_silhouette">Показывать или скрывать силуэт здоровья из семи частей.</Text>
   <Text key="settings.show_health_label">Показывать или скрывать метку здоровья.</Text>
@@ -224,4 +228,13 @@
   <Text key="killfeed.headshot">В ГОЛОВУ</Text>
   <Text key="killfeed.unknown">НЕИЗВЕСТНО</Text>
   <Text key="killfeed.distance_unit">м</Text>
+  <Text key="killfeed.type.usec">USEC</Text>
+  <Text key="killfeed.type.bear">BEAR</Text>
+  <Text key="killfeed.type.scav">ДИКИЙ</Text>
+  <Text key="killfeed.type.raider">РЕЙДЕР</Text>
+  <Text key="killfeed.type.blackdivision">BLACK DIVISION</Text>
+  <Text key="killfeed.type.boss">БОСС</Text>
+  <Text key="killfeed.type.guard">ОХРАНА</Text>
+  <Text key="killfeed.type.cultist">СЕКТАНТ</Text>
+  <Text key="killfeed.type.rogue">ОТСТУПНИК</Text>
 </Localization>
