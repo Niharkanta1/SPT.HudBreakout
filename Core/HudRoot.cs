@@ -316,10 +316,14 @@ namespace HudBreakout
                 return false;
             if (string.Equals(world.LocationId, "hideout", StringComparison.OrdinalIgnoreCase))
                 return false;
+            // trader visits are a full game with a local player, and their world can outlive the visit in the menu
+            if (p.TryCast<NarratePlayer>() != null)
+                return false;
 
             // player and world exist during the loading screen, so wait for the game to really start
             var game = Singleton<AbstractGame>.Instantiated ? Singleton<AbstractGame>.Instance : null;
-            return game != null && game.Status == GameStatus.Started;
+            return game != null && game.Status == GameStatus.Started
+                && game.TryCast<NarrateGame>() == null && game.TryCast<HideoutGame>() == null;
         }
     }
 }
