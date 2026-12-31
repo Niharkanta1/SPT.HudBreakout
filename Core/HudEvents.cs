@@ -9,6 +9,7 @@ namespace HudBreakout
         public float Damage;
         public EBodyPart Part;
         public bool Killed;
+        public IntPtr Victim; // only an identity, never dereferenced
     }
 
     internal struct DamageTakenEvent

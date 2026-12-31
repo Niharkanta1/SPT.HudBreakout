@@ -78,7 +78,8 @@ namespace HudBreakout.FikaPatch
     }
 
     // On clients bots are ObservedPlayers, and Fika only calls the base game method for your own kills.
-    // That one is covered by KilledPatch, so this only picks up what teammates and other bots killed
+    // KilledPatch covers the kill feed for those, so here they only need the late kill marker.
+    // Everything teammates and other bots killed goes to the kill feed from here
     [HarmonyPatch]
     internal static class ObservedPlayerKilledPatch
     {
@@ -100,9 +101,25 @@ namespace HudBreakout.FikaPatch
         private static MethodBase TargetMethod() => _target;
 
         [HarmonyPostfix]
-        private static void Postfix(Player __instance, IPlayer aggressor, DamageInfo damageInfo, EBodyPart bodyPart)
+        private static void Postfix(Player __instance, IPlayer aggressor, DamageInfo damageInfo, EBodyPart bodyPart,
+            EDamageType lethalDamageType)
         {
-            if (aggressor == null || aggressor.IsYourPlayer) return;
+            if (aggressor == null) return;
+            if (aggressor.IsYourPlayer)
+            {
+                // bleeding out later isn't a hit
+                if (lethalDamageType == EDamageType.LightBleeding || lethalDamageType == EDamageType.HeavyBleeding) return;
+
+                try
+                {
+                    ApplyDamageInfoPatch.RaiseLateKill(__instance, bodyPart);
+                }
+                catch (Exception ex)
+                {
+                    HudBreakoutPlugin.LogSource.LogError("Fika observed-player kill: " + ex);
+                }
+                return;
+            }
             KilledPatch.RaiseKill(__instance, aggressor, damageInfo, bodyPart);
         }
     }

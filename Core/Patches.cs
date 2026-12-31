@@ -65,8 +65,16 @@ namespace HudBreakout
             {
                 Damage = damageInfo.Damage,
                 Part = bodyPartType,
-                Killed = !victim.HealthController.IsAlive
+                Killed = !victim.HealthController.IsAlive,
+                Victim = victim.Pointer
             });
+        }
+
+        // For Fika clients: the server decides the death, so it arrives after the hit was already shown.
+        // No damage, so it only turns the marker and the last damage number into a kill
+        internal static void RaiseLateKill(Player victim, EBodyPart bodyPartType)
+        {
+            HudEvents.Raise(new HitEvent { Part = bodyPartType, Killed = true, Victim = victim.Pointer });
         }
     }
 

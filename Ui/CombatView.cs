@@ -16,6 +16,7 @@ namespace HudBreakout
             public TMP_Text Text;
             public float Age = Expired, Life, Drift;
             public Vector2 Start;
+            public System.IntPtr Victim;
         }
 
         private class Indicator
@@ -176,9 +177,15 @@ namespace HudBreakout
                 _markerColor = _markerColors.Pick(hitEvent.Killed, headshot);
             }
 
-            if (!CanShowNumbers || hitEvent.Damage < 0.5f) return;
+            if (!CanShowNumbers) return;
+            if (hitEvent.Damage < 0.5f)
+            {
+                if (hitEvent.Killed) MarkLastNumberAsKill(hitEvent.Victim);
+                return;
+            }
 
             var number = NextNumber();
+            number.Victim = hitEvent.Victim;
             number.Age = 0f;
             number.Life = _numberLife * (hitEvent.Killed ? 1.4f : 1f);
 
@@ -188,6 +195,22 @@ namespace HudBreakout
             number.Text.text = Mathf.RoundToInt(hitEvent.Damage).ToString();
             number.Text.color = _numberColors.Pick(hitEvent.Killed, headshot);
             Show(number);
+        }
+
+        // the kill was confirmed after the number appeared, so recolor the newest one on that victim
+        private void MarkLastNumberAsKill(System.IntPtr victim)
+        {
+            Number last = null;
+            foreach (var number in _numbers)
+            {
+                if (number.Victim != victim || !number.Text.gameObject.activeSelf) continue;
+                // <= so the later slot wins between pellets of the same frame
+                if (last == null || number.Age <= last.Age) last = number;
+            }
+            if (last == null) return;
+
+            last.Life = _numberLife * 1.4f;
+            last.Text.color = _numberColors.Kill;
         }
 
         public void OnDamageTaken(DamageTakenEvent damageEvent)
@@ -215,6 +238,7 @@ namespace HudBreakout
             }
 
             var number = NextNumber();
+            number.Victim = System.IntPtr.Zero;
             number.Age = 0f;
             number.Life = 2f;
             number.Start = NumberOrigin;

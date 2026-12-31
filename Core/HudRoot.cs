@@ -15,6 +15,8 @@ namespace HudBreakout
         public static bool IsInventoryOpen { get; private set; }
         public static bool IsExtracted { get; private set; }
 
+        private const float EscapeMenuDelay = 0.5f; // longest wait for the cursor after Esc
+
         private CanvasGroup _group;
         private CanvasGroup _contentGroup;
         private RectTransform _content;
@@ -36,7 +38,7 @@ namespace HudBreakout
         private bool _wasInRaid;
         private bool _audioInRaid;
         private bool _escapeMenu;
-        private bool _cursorSeen;
+        private float _escapePressedAt = float.NegativeInfinity;
 
         internal static void SetInventoryOpen(bool open) => IsInventoryOpen = open;
         internal static void SetExtracted() => IsExtracted = true;
@@ -202,7 +204,7 @@ namespace HudBreakout
             {
                 IsInventoryOpen = false;
                 _escapeMenu = false;
-                _cursorSeen = false;
+                _escapePressedAt = float.NegativeInfinity;
                 if (_wasInRaid)
                 {
                     ResetAll();
@@ -263,15 +265,21 @@ namespace HudBreakout
         }
 
         // The pause menu has no event we can hook, so watch the cursor:
-        // Esc with no cursor means it opened, cursor going away again means it closed
+        // Esc and then a cursor means it opened, cursor going away again means it closed.
+        // Esc alone proves nothing, other mods use it too (closing a map) and the cursor never shows
         private void TrackEscapeMenu()
         {
             if (Input.GetKeyDown(KeyCode.Escape) && !IsInventoryOpen && !Cursor.visible)
-                _escapeMenu = true;
-            if (!_escapeMenu) return;
+                _escapePressedAt = Time.unscaledTime;
 
-            if (Cursor.visible) _cursorSeen = true;
-            else if (_cursorSeen) _escapeMenu = _cursorSeen = false;
+            if (!Cursor.visible)
+            {
+                _escapeMenu = false;
+                return;
+            }
+
+            if (!IsInventoryOpen && Time.unscaledTime - _escapePressedAt < EscapeMenuDelay)
+                _escapeMenu = true;
         }
 
         private static Player FindMainPlayer(GameWorld world)
